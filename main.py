@@ -11,8 +11,12 @@ ENTRY = "I hallucinated a deadline extension and then confidently cited it to my
 
 
 def valid_entry():
-    """True only if the entry satisfies the gate: 1-240 chars, not blank."""
-    return 1 <= len(ENTRY) <= 240 and ENTRY.strip() != ""
+    """True only if the entry satisfies the gate: 1-240 chars, one line, not blank."""
+    return (
+        1 <= len(ENTRY) <= 240
+        and ENTRY.strip() != ""
+        and "\n" not in ENTRY
+    )
 
 
 def self_test():
@@ -21,6 +25,7 @@ def self_test():
 
     assert valid_entry(), "ENTRY fails the 1-240 char gate"
     assert len(ENTRY) == 76, f"expected 76 chars, got {len(ENTRY)}"
+    assert "\n" not in ENTRY, "ENTRY must be a single line"
     with tempfile.TemporaryDirectory() as tmp:
         os.environ["MAKEFUN_OUTPUT_DIR"] = tmp
         main()
